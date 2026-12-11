@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paytm-navy: #002970;
+  --color-paytm-blue: #00baf2;
+  --color-paytm-sky: #e6f7fe;
+  --color-paytm-bg: #f5f9fc;
+  --color-paytm-ink: #0f1b2d;
+  --color-paytm-muted: #6b7a90;
+  --color-paytm-green: #21c17a;
+  --color-paytm-red: #e5484d;
+  --color-paytm-amber: #f5a524;
+  --font-sans: var(--font-inter), var(--font-deva), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background: #dfe8f2;
+  color: var(--color-paytm-ink);
+  font-family: var(--font-inter), var(--font-deva), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 41, 112, 0.06), 0 4px 14px rgba(0, 41, 112, 0.06);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(229, 72, 77, 0);
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.mic-live {
+  animation: pulse-ring 1.2s infinite;
 }
